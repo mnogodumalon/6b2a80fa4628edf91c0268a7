@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Mitarbeiter": {
+      "placeholders_set": 4,
+      "defaults_keys": [
+        "eintrittsdatum"
+      ],
+      "computed_keys": [],
+      "reason": "Stammdaten der Mitarbeiter ohne numerische Felder, daher keine Formeln."
+    },
+    "Schichten": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "datum",
+        "status"
+      ],
+      "computed_keys": [],
+      "reason": "Beginn und Ende sind Textfelder ohne Datumstyp und es gibt keine Preise oder Zahlenfelder, daher keine Formel."
+    },
+    "Urlaubsanträge": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "von",
+        "bis",
+        "status"
+      ],
+      "computed_keys": [
+        "_urlaub_dauer_tage"
+      ],
+      "reason": "Von und bis bilden ein Datumspaar, daher wird die Dauer in Tagen als virtueller Schlüssel für die Zusammenfassung berechnet; es gibt kein echtes Dauerfeld und keinen Preis."
+    },
+    "Krankmeldungen": {
+      "placeholders_set": 4,
+      "defaults_keys": [
+        "von",
+        "voraussichtlich_bis"
+      ],
+      "computed_keys": [
+        "_krankmeldung_dauer_tage"
+      ],
+      "reason": "Von und voraussichtlich_bis bilden ein Datumspaar, daher wird die Dauer in Tagen als virtuelles Feld für die Zusammenfassung berechnet."
+    },
+    "Beurteilungen": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "datum"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da die Beurteilung nur aus Auswahl, Datum und Texten besteht und keine numerische Berechnung enthält."
+    },
+    "Aushänge": {
+      "placeholders_set": 3,
+      "defaults_keys": [
+        "gueltig_bis"
+      ],
+      "computed_keys": [],
+      "reason": "Aushänge sind reine Textstammdaten ohne numerische Felder, daher keine Formeln."
+    },
+    "Bewerbung als Aushilfe": {
+      "placeholders_set": 4,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da das Formular nur Kontaktdaten und Freitext enthält und keine numerischen Felder oder Datumspaare hat."
+    }
+  }
+}

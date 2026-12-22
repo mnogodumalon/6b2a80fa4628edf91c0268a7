@@ -1,0 +1,37 @@
+{
+  "pages": {
+    "en": {
+      "Aktuell krank": "Currently sick",
+      "Aushang schreiben": "Write notice",
+      "Aushänge": "Notices",
+      "Entscheiden": "Decide",
+      "Fehlen diese Woche": "Absent this week",
+      "Für heute ist noch keine Schicht geplant — diese Woche fehlen {0}.": "No shift planned for today yet — absent this week: {0}.",
+      "Für heute ist noch keine Schicht geplant. Plane die Woche mit „Schicht einplanen“.": "No shift planned for today yet. Plan the week with \"Schedule shift\".",
+      "Heute arbeiten {0} — diese Woche fehlen {1}.": "Working today: {0} — absent this week: {1}.",
+      "Heute arbeiten {0} — diese Woche sind alle da.": "Working today: {0} — everyone is in this week.",
+      "Heute im Dienst": "On duty today",
+      "Keine aktuellen Aushänge.": "No current notices.",
+      "Keine offenen Anträge — alles entschieden.": "No open requests — all decided.",
+      "Krankmelden": "Report sick",
+      "Neuer Aushang": "New notice",
+      "Niemand krank gemeldet.": "Nobody reported sick.",
+      "Niemand krank — nächste Schicht am {0}": "Nobody sick — next shift on {0}",
+      "Offene Anträge": "Open requests",
+      "Offene Urlaubsanträge": "Open vacation requests",
+      "Schicht einplanen": "Schedule shift",
+      "Urlaub": "Vacation",
+      "Urlaub beantragen": "Request vacation",
+      "Wer ist krank": "Who is sick",
+      "beantragt": "requested",
+      "gültig bis {0}": "valid until {0}",
+      "krank": "sick",
+      "seit {0}": "since {0}",
+      "seit {0}, voraussichtlich bis {1}": "since {0}, expected until {1}",
+      "unbefristet": "unlimited",
+      "wichtig": "important",
+      "zuletzt {0}": "last {0}"
+    }
+  },
+  "v": 1
+}

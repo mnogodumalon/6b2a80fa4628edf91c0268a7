@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Ich baue eine Teamverwaltung für dein Café mit etwa zehn Leuten. Du pflegst Mitarbeiter, Aushänge und Beurteilungen, der Schichtleiter plant die Schichten für alle ein. Jeder stellt seinen Urlaubsantrag und seine Krankmeldung selbst, du genehmigst oder lehnst Urlaub mit einer Antwort ab. Auf der Startseite siehst du die Woche: wer wann arbeitet, wo jemand fehlt, welche Urlaubsanträge offen sind und wer krank ist. Bewerber als Aushilfe nutzen eine öffentliche Seite mit Name, E-Mail, Telefon, Wunschbereich und Nachricht.",
+    "outside_users": [
+      {
+        "who": "Bewerber als Aushilfe",
+        "does": "schicken eine Bewerbung mit Name, E-Mail, Telefon, gewünschtem Bereich und Nachricht"
+      }
+    ],
+    "roles": [
+      "Chefin",
+      "Schichtleiter",
+      "Mitarbeiter"
+    ],
+    "main_tasks": [
+      "Urlaub beantragen",
+      "Krankmelden",
+      "Schicht einplanen",
+      "Urlaub genehmigen oder ablehnen",
+      "Wochenübersicht ansehen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Chefin",
+        "role": "administrator",
+        "apps": [
+          "mitarbeiter",
+          "schichten",
+          "urlaubsantraege",
+          "krankmeldungen",
+          "beurteilungen",
+          "aushaenge",
+          "bewerbung_als_aushilfe"
+        ]
+      },
+      {
+        "persona": "Schichtleiter",
+        "role": "datenverarbeitung",
+        "apps": [
+          "schichten",
+          "mitarbeiter"
+        ]
+      },
+      {
+        "persona": "Mitarbeiter",
+        "role": "standard",
+        "apps": [
+          "urlaubsantraege",
+          "krankmeldungen",
+          "aushaenge",
+          "schichten",
+          "mitarbeiter"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "urlaub-beantragen",
+      "label": {
+        "de": "Urlaub beantragen",
+        "en": "Request vacation"
+      },
+      "description": "Ein Mitarbeiter stellt seinen Urlaubsantrag selbst; er geht als „beantragt“ zur Chefin.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "urlaubsantraege",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "mitarbeiter": "picked",
+            "von": "user",
+            "bis": "user",
+            "grund": "user",
+            "status": "fixed:beantragt"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `urlaub-beantragen` — Urlaub beantragen\nEin Mitarbeiter stellt seinen Urlaubsantrag selbst; er geht als „beantragt“ zur Chefin.\n\n## Your hook — import it, never rebuild what it owns\n`import { useUrlaubBeantragenFlow } from '@/lib/journey/flows/UrlaubBeantragen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: mitarbeiter), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Mitarbeiter auswählen\n2. Von und Bis eintragen\n3. Grund angeben\n4. Antrag absenden\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `urlaubsantraege`:\n    - `mitarbeiter`: from the record the user picks in this flow\n    - `von`: the user enters it (bind it through the layer: form.field/…)\n    - `bis`: the user enters it (bind it through the layer: form.field/…)\n    - `grund`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `beantragt` — set it in the plan step's values, never ask\n\n## Reads\n- `mitarbeiter` columns vorname, nachname, position\n\n## Checks BEFORE the write (block the submit with the message when they fail) — pass them as the hook's `check` option (fresh reads; return the message that refuses, or null): never call useJourneySubmit yourself\n- no_overlap (from=`urlaubsantraege.von`, to=`urlaubsantraege.bis`, resource=`urlaubsantraege.mitarbeiter`, status=`urlaubsantraege.status`, free=`abgelehnt`) — message: „Für diesen Zeitraum gibt es schon einen Urlaubsantrag.“\n\n## Success page\n- shows: `urlaubsantraege.status`\n- next flows to offer: `urlaub-entscheiden`\n\n## Never write these — another flow or a tool owns them\n- `krankmeldungen.mitarbeiter` (owner: intent `krankmelden`)\n- `krankmeldungen.von` (owner: intent `krankmelden`)\n- `krankmeldungen.voraussichtlich_bis` (owner: intent `krankmelden`)\n- `krankmeldungen.bescheinigung` (owner: intent `krankmelden`)\n- `krankmeldungen.bemerkung` (owner: intent `krankmelden`)\n- `schichten.mitarbeiter` (owner: intent `schicht-einplanen`)\n- `schichten.datum` (owner: intent `schicht-einplanen`)\n- `schichten.beginn` (owner: intent `schicht-einplanen`)\n- `schichten.ende` (owner: intent `schicht-einplanen`)\n- `schichten.bereich` (owner: intent `schicht-einplanen`)\n- `schichten.status` (owner: intent `schicht-einplanen`)\n- `schichten.bemerkung` (owner: intent `schicht-einplanen`)\n- `urlaubsantraege.antwort_chefin` (owner: intent `urlaub-entscheiden`)\n"
+    },
+    {
+      "slug": "krankmelden",
+      "label": {
+        "de": "Krankmelden",
+        "en": "Report sick"
+      },
+      "description": "Ein Mitarbeiter meldet sich selbst krank, optional mit Bescheinigung als Datei.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "krankmeldungen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "mitarbeiter": "picked",
+            "von": "user",
+            "voraussichtlich_bis": "user",
+            "bescheinigung": "user",
+            "bemerkung": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `krankmelden` — Krankmelden\nEin Mitarbeiter meldet sich selbst krank, optional mit Bescheinigung als Datei.\n\n## Your hook — import it, never rebuild what it owns\n`import { useKrankmeldenFlow } from '@/lib/journey/flows/Krankmelden';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: mitarbeiter), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Mitarbeiter auswählen\n2. Ab wann und voraussichtlich bis wann\n3. Bescheinigung hochladen, falls vorhanden\n4. Bemerkung eintragen\n5. Absenden\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `krankmeldungen`:\n    - `mitarbeiter`: from the record the user picks in this flow\n    - `von`: the user enters it (bind it through the layer: form.field/…)\n    - `voraussichtlich_bis`: the user enters it (bind it through the layer: form.field/…)\n    - `bescheinigung`: the user enters it (bind it through the layer: form.field/…)\n    - `bemerkung`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `mitarbeiter` columns vorname, nachname, position\n\n## Success page\n- shows: `krankmeldungen.von`\n\n## Never write these — another flow or a tool owns them\n- `urlaubsantraege.mitarbeiter` (owner: intent `urlaub-beantragen`)\n- `urlaubsantraege.von` (owner: intent `urlaub-beantragen`)\n- `urlaubsantraege.bis` (owner: intent `urlaub-beantragen`)\n- `urlaubsantraege.grund` (owner: intent `urlaub-beantragen`)\n- `urlaubsantraege.status` (owner: intent `urlaub-beantragen`)\n- `schichten.mitarbeiter` (owner: intent `schicht-einplanen`)\n- `schichten.datum` (owner: intent `schicht-einplanen`)\n- `schichten.beginn` (owner: intent `schicht-einplanen`)\n- `schichten.ende` (owner: intent `schicht-einplanen`)\n- `schichten.bereich` (owner: intent `schicht-einplanen`)\n- `schichten.status` (owner: intent `schicht-einplanen`)\n- `schichten.bemerkung` (owner: intent `schicht-einplanen`)\n- `urlaubsantraege.antwort_chefin` (owner: intent `urlaub-entscheiden`)\n"
+    },
+    {
+      "slug": "schicht-einplanen",
+      "label": {
+        "de": "Schicht einplanen",
+        "en": "Plan a shift"
+      },
+      "description": "Der Schichtleiter plant eine Schicht für einen Mitarbeiter ein, ohne Doppelbelegung am selben Tag.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "schichten",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "mitarbeiter": "picked",
+            "datum": "user",
+            "beginn": "user",
+            "ende": "user",
+            "bereich": "user",
+            "status": "fixed:geplant",
+            "bemerkung": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `schicht-einplanen` — Schicht einplanen\nDer Schichtleiter plant eine Schicht für einen Mitarbeiter ein, ohne Doppelbelegung am selben Tag.\n\n## Your hook — import it, never rebuild what it owns\n`import { useSchichtEinplanenFlow } from '@/lib/journey/flows/SchichtEinplanen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: mitarbeiter), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Mitarbeiter auswählen\n2. Datum, Beginn und Ende eintragen\n3. Bereich wählen\n4. Bemerkung ergänzen\n5. Schicht speichern\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `schichten`:\n    - `mitarbeiter`: from the record the user picks in this flow\n    - `datum`: the user enters it (bind it through the layer: form.field/…)\n    - `beginn`: the user enters it (bind it through the layer: form.field/…)\n    - `ende`: the user enters it (bind it through the layer: form.field/…)\n    - `bereich`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `geplant` — set it in the plan step's values, never ask\n    - `bemerkung`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `mitarbeiter` columns vorname, nachname, position\n\n## Checks BEFORE the write (block the submit with the message when they fail) — pass them as the hook's `check` option (fresh reads; return the message that refuses, or null): never call useJourneySubmit yourself\n- unique (field=`schichten.datum`, per=`schichten.mitarbeiter`, status=`schichten.status`, free=`ausgefallen,getauscht`) — message: „Dieser Mitarbeiter hat an diesem Tag schon eine Schicht.“\n\n## Success page\n- shows: `schichten.datum`, `schichten.mitarbeiter`\n\n## Never write these — another flow or a tool owns them\n- `urlaubsantraege.mitarbeiter` (owner: intent `urlaub-beantragen`)\n- `urlaubsantraege.von` (owner: intent `urlaub-beantragen`)\n- `urlaubsantraege.bis` (owner: intent `urlaub-beantragen`)\n- `urlaubsantraege.grund` (owner: intent `urlaub-beantragen`)\n- `urlaubsantraege.status` (owner: intent `urlaub-beantragen`)\n- `krankmeldungen.mitarbeiter` (owner: intent `krankmelden`)\n- `krankmeldungen.von` (owner: intent `krankmelden`)\n- `krankmeldungen.voraussichtlich_bis` (owner: intent `krankmelden`)\n- `krankmeldungen.bescheinigung` (owner: intent `krankmelden`)\n- `krankmeldungen.bemerkung` (owner: intent `krankmelden`)\n- `urlaubsantraege.antwort_chefin` (owner: intent `urlaub-entscheiden`)\n"
+    },
+    {
+      "slug": "urlaub-entscheiden",
+      "label": {
+        "de": "Urlaub genehmigen oder ablehnen",
+        "en": "Approve or reject vacation"
+      },
+      "description": "Die Chefin wählt einen offenen Antrag und genehmigt oder lehnt ihn mit einer Antwort ab.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "urlaubsantraege",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "status": "user",
+            "antwort_chefin": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `urlaub-entscheiden` — Urlaub genehmigen oder ablehnen\nDie Chefin wählt einen offenen Antrag und genehmigt oder lehnt ihn mit einer Antwort ab.\n\n## Your hook — import it, never rebuild what it owns\n`import { useUrlaubEntscheidenFlow } from '@/lib/journey/flows/UrlaubEntscheiden';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `urlaubsantraege`: `{...flow.picks.urlaubsantraege.select} {...flow.pick('urlaubsantraege')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offenen Urlaubsantrag auswählen\n2. Antwort der Chefin schreiben\n3. Genehmigen oder ablehnen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `urlaubsantraege`:\n    - `status`: the user enters it (bind it through the layer: form.field/…)\n    - `antwort_chefin`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `urlaubsantraege` columns mitarbeiter, von, bis, grund, status\n\n## Success page\n- the review ends with ONE button per way to finish — spread `variants={flow.actions}` onto <SummaryStep>, never write your own confirm buttons: „Genehmigen“ sets status=genehmigt; „Ablehnen“ sets status=abgelehnt\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Entscheidung zurücknehmen“ sets status=beantragt\n- shows: `urlaubsantraege.status`, `urlaubsantraege.antwort_chefin`\n\n## Never write these — another flow or a tool owns them\n- `urlaubsantraege.mitarbeiter` (owner: intent `urlaub-beantragen`)\n- `urlaubsantraege.von` (owner: intent `urlaub-beantragen`)\n- `urlaubsantraege.bis` (owner: intent `urlaub-beantragen`)\n- `urlaubsantraege.grund` (owner: intent `urlaub-beantragen`)\n- `krankmeldungen.mitarbeiter` (owner: intent `krankmelden`)\n- `krankmeldungen.von` (owner: intent `krankmelden`)\n- `krankmeldungen.voraussichtlich_bis` (owner: intent `krankmelden`)\n- `krankmeldungen.bescheinigung` (owner: intent `krankmelden`)\n- `krankmeldungen.bemerkung` (owner: intent `krankmelden`)\n- `schichten.mitarbeiter` (owner: intent `schicht-einplanen`)\n- `schichten.datum` (owner: intent `schicht-einplanen`)\n- `schichten.beginn` (owner: intent `schicht-einplanen`)\n- `schichten.ende` (owner: intent `schicht-einplanen`)\n- `schichten.bereich` (owner: intent `schicht-einplanen`)\n- `schichten.status` (owner: intent `schicht-einplanen`)\n- `schichten.bemerkung` (owner: intent `schicht-einplanen`)\n"
+    }
+  ],
+  "public_pages": [
+    {
+      "slug": "bewerbung-als-aushilfe",
+      "purpose": "Interessierte bewerben sich ohne Login als Aushilfe: Sie tragen Vorname, Nachname, E-Mail, Telefon, gewünschten Bereich und eine kurze Nachricht ein und senden die Bewerbung ab.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [],
+      "creates": [
+        {
+          "entity": "bewerbung_als_aushilfe",
+          "fields": {
+            "vorname": "user",
+            "nachname": "user",
+            "email": "user",
+            "telefon": "user",
+            "gewuenschter_bereich": "user",
+            "nachricht": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "bewerbung_als_aushilfe",
+        "fields": [
+          {
+            "key": "vorname",
+            "required": true
+          },
+          {
+            "key": "nachname",
+            "required": true
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "telefon",
+            "required": false
+          },
+          {
+            "key": "gewuenschter_bereich",
+            "required": true
+          },
+          {
+            "key": "nachricht",
+            "required": false
+          }
+        ],
+        "linkRef": null,
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {},
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `bewerbung-als-aushilfe` — you draw its view\nInteressierte bewerben sich ohne Login als Aushilfe: Sie tragen Vorname, Nachname, E-Mail, Telefon, gewünschten Bereich und eine kurze Nachricht ein und senden die Bewerbung ab.\n\n## The owner's words (read for what the page should feel and say — the plan above decides what it DOES)\n> Mitarbeiter: Vorname, Nachname, E-Mail, Telefon, Position (Service, Küche, Theke), Beschäftigungsart (Vollzeit, Teilzeit, Aushilfe), Eintrittsdatum.\n> Außerdem eine öffentliche Seite „Bewerbung als Aushilfe“ mit Name, E-Mail, Telefon, gewünschtem Bereich und einer kurzen Nachricht.\n\n## Your hook — everything the page DOES is in it\n`import { useBewerbungAlsAushilfePage } from '@/lib/journey/pages/BewerbungAlsAushilfe';` then `const page = useBewerbungAlsAushilfePage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/BewerbungAlsAushilfeView.tsx` with `export default function BewerbungAlsAushilfeView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`BewerbungAlsAushilfePage` and the view models it returns).\n- The reference: `src/components/public/DesignedEntry.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty (nothing to choose) · open · sent — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading` and `page.lead` are the page's title and description: the OWNER changes them in the page settings without a build, so they are binding — draw them from the hook as they come, never a typed text in their place (a planned lead below is shown only where `page.lead` is empty); `page.facts` (what the page says about its record) — and `page.entry` — the shown record, the visitor's input (`page.entry.form`, its wizard and picks), the send, what was sent, the entries so far.\n\n## What the visitor fills — `bewerbung_als_aushilfe`, through `page.entry`\n- `vorname` „Vorname“ (required): `<Bound form={page.entry.form} name=… />`\n- `nachname` „Nachname“ (required): `<Bound form={page.entry.form} name=… />`\n- `email` „E-Mail“ (required): `<Bound form={page.entry.form} name=… />`\n- `telefon` „Telefon“: `<Bound form={page.entry.form} name=… />`\n- `gewuenschter_bereich` „Gewünschter Bereich“ (required): `<Bound form={page.entry.form} name=… />`\n- `nachricht` „Nachricht“: `<Bound form={page.entry.form} name=… />`\n- A field with a custom part (`page.entry.fieldBlock(key)`) and every `page.entry.displayBlocks` entry are drawn through `<CustomSlot>` exactly as the reference does — never redrawn by hand.\n\n## Built like a flow page — steps, „Prüfen“, the sent screen\n- `page.entry.wizard` is set: `steps` (the fields of each input step), `step`, `go(n)`, `check()`, `pickStep`, `kinds`, `draftKey`, `review`. Draw it like a flow page — the reference's wizard branch is the pattern to copy:\n  - `<IntentWizardShell currentStep={wizard.step} onStepChange={wizard.go} forms={[page.entry.form]} draftKey={wizard.draftKey}>` with ONE `<WizardStep label=…>` per `wizard.steps` entry, in that order — never a step of your own, never one under a condition;\n  - each input step: its fields, then `<StepNav onNext={wizard.check} />` (the record to pick on `wizard.pickStep`);\n  - `wizard.kinds[i]` says WHOSE fields step i asks: 'main' → `page.entry.form`; 'parent' → `page.entry.parent.form` (title `page.entry.parent.label`); 'children' / 'also' → `page.entry.children` / `page.entry.also`, drawn exactly as the reference draws them. A step drawn with another record's form is empty and its „Weiter“ refuses — the visitor is stuck;\n  - then the `<WizardStep label=\"Prüfen\">` with `<SummaryStep forms={[page.entry.form]} submit={page.entry.submit} variants={[{ id: 'send', label: …, confirm: () => page.entry.send() }]} />` — the send is only there;\n  - `page.state === 'sent'`: the success screen (`data-journey-success`, what was sent from `page.entry.sent`, `page.entry.another()` as a small second button `data-journey-again`) — the form is gone.\n- Never one flat form with every field: check-public and render-smoke refuse it.\n- The plan's steps (the hook holds them in this order):\n  1. „Über dich“: `vorname`, `nachname`\n  2. „Kontakt“: `email`, `telefon`\n  3. „Dein Wunsch“: `gewuenschter_bereich`, `nachricht`\n- Next to the send button: `page.entry.blocked` (why the send stopped where no field says it) and `page.entry.submit.error` — each in a `role=\"alert\"` paragraph. A send that stops says why.\n\n- Step titles: `page.stepTitles[n - 1]` for input step n — as the `<WizardStep label>` (the shell draws it as the step's heading: no heading of your own, V2 on 0.0.680 showed every title twice) and on the „Weiter“ that leads to it; never „Schritt n“ where a title is given (V2 on 0.0.678).\n\n## The planned words — a proposal\n- The plan proposed these texts for this page. Take each one as it stands (translate nothing, add no second sentence that says the same) — unless it promises something this page does not have (a map to tap that is not drawn, steps the page does not have, a search or filter the hook does not offer, a result it does not show). Then write a short sentence that says what the page really does; never keep a promise the hook does not keep:\n- the lead under the heading: „Du möchtest bei uns im Café aushelfen? Erzähl uns kurz, wer du bist und wo du mitarbeiten möchtest.“\n- the sentence above the form: „Deine Bewerbung“\n- the send button: „Bewerbung abschicken“\n- the thanks after the send: „Danke für deine Bewerbung, wir melden uns bei dir.“\n- label of `vorname`: „Vorname“\n- label of `nachname`: „Nachname“\n- label of `email`: „E-Mail“\n- label of `telefon`: „Telefon“\n- label of `gewuenschter_bereich`: „Wo möchtest du arbeiten?“\n- label of `nachricht`: „Kurze Nachricht“\n- placeholder of `vorname`: „Dein Vorname“\n- placeholder of `nachname`: „Dein Nachname“\n- placeholder of `email`: „name@beispiel.de“\n- placeholder of `telefon`: „Falls wir dich anrufen dürfen“\n- placeholder of `nachricht`: „Zum Beispiel: wann du Zeit hast oder was du schon kannst“\n\n## Rules\n- Say nothing the page does not hold: no promise (a reply, a confirmation mail, a callback, a deadline), no claim about availability, prices or rules unless it comes from the hook's data or a control the visitor sees. Wrong: „Wir melden uns innerhalb von 24 Stunden.“ Right: the planned thanks, or what `page.entry.sent` shows.\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Colours: token classes (`bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`) or Tailwind palette classes — never a hex, rgb() or `bg-white/NN` in a class or a style: the owner may switch the page to dark, and a written colour has no dark value. QR codes stay black on white.\n- Last step: `node scripts/check-staging.mjs .public-staging/BewerbungAlsAushilfeView.tsx` must print `check-staging: OK`.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "schicht-bei-urlaub-ausfallen",
+      "purpose": "Wenn ein Urlaubsantrag genehmigt wird (Status wird auf dem Update geprüft), setzt das Werkzeug alle geplanten oder bestätigten Schichten dieses Mitarbeiters im Zeitraum von bis bis auf ausgefallen."
+    },
+    {
+      "id": "schicht-bei-krankheit-ausfallen",
+      "purpose": "Bei einer neuen Krankmeldung werden die geplanten oder bestätigten Schichten des Mitarbeiters ab Beginn bis voraussichtlich bis (ohne Enddatum nur am Starttag) auf ausgefallen gesetzt."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Wer sieht welche Daten: Krankmeldungen für Kollegen verborgen, Beurteilungen nur für die Chefin",
+      "feature": "user_roles"
+    },
+    {
+      "wish": "Mitarbeiter, Aushänge und Beurteilungen pflegen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Aushänge für alle lesbar",
+      "feature": "list_page"
+    }
+  ],
+  "ownership": {
+    "urlaubsantraege": {
+      "mitarbeiter": "intent:urlaub-beantragen",
+      "von": "intent:urlaub-beantragen",
+      "bis": "intent:urlaub-beantragen",
+      "grund": "intent:urlaub-beantragen",
+      "status": "intent:urlaub-entscheiden",
+      "antwort_chefin": "intent:urlaub-entscheiden"
+    },
+    "krankmeldungen": {
+      "mitarbeiter": "intent:krankmelden",
+      "von": "intent:krankmelden",
+      "voraussichtlich_bis": "intent:krankmelden",
+      "bescheinigung": "intent:krankmelden",
+      "bemerkung": "intent:krankmelden"
+    },
+    "schichten": {
+      "mitarbeiter": "intent:schicht-einplanen",
+      "datum": "intent:schicht-einplanen",
+      "beginn": "intent:schicht-einplanen",
+      "ende": "intent:schicht-einplanen",
+      "bereich": "intent:schicht-einplanen",
+      "status": "tool:schicht-bei-krankheit-ausfallen",
+      "bemerkung": "intent:schicht-einplanen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Wochenübersicht: wer arbeitet wann, nach Datum und Bereich",
+      "Wo fehlt jemand: Mitarbeiter mit Urlaub oder Krankmeldung in dieser Woche",
+      "Offene Urlaubsanträge (Status beantragt)",
+      "Wer ist aktuell krank",
+      "Aktuelle Aushänge, wichtige zuerst, abgelaufene ausgeblendet"
+    ],
+    "hints": [
+      "Beurteilungen und Krankmeldungen nur für berechtigte Rollen anzeigen",
+      "Neue Bewerbungen als Hinweis zeigen"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

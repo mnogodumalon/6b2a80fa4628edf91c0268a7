@@ -1,0 +1,23 @@
+Ich leite ein Café mit zehn Leuten und will die Schichtplanung und alles rund um mein Team an einem Ort haben.
+
+Mitarbeiter: Vorname, Nachname, E-Mail, Telefon, Position (Service, Küche, Theke), Beschäftigungsart (Vollzeit, Teilzeit, Aushilfe), Eintrittsdatum.
+
+Schichten: Datum, Beginn, Ende, Bereich (Service, Küche, Theke), welcher Mitarbeiter, Status (geplant, bestätigt, getauscht, ausgefallen), Bemerkung. Die Schichten trägt mein Schichtleiter für alle ein.
+
+Urlaubsanträge: welcher Mitarbeiter, von, bis, Grund, Status (beantragt, genehmigt, abgelehnt), Antwort der Chefin. Jeder stellt seinen Antrag selbst, ich genehmige oder lehne ab.
+
+Krankmeldungen: welcher Mitarbeiter, von, voraussichtlich bis, Bescheinigung als Datei, Bemerkung. Jeder meldet sich selbst krank. Die Kollegen sollen das nicht sehen.
+
+Beurteilungen: welcher Mitarbeiter, Datum, Bewertung von 1 bis 5, Stärken, Entwicklungsfelder, vertrauliche Notiz. Die schreibe nur ich, und nur ich sehe sie.
+
+Aushänge: Titel, Text, gültig bis, wichtig ja oder nein. Die schreibe ich, alle sollen sie lesen.
+
+Abläufe, die ich brauche:
+- Urlaub beantragen (jeder für sich)
+- Krankmelden (jeder für sich)
+- Schicht einplanen (Schichtleiter für einen Mitarbeiter)
+- Urlaub genehmigen oder ablehnen (ich)
+
+Auf der Startseite will ich die Woche sehen: wer arbeitet wann, wo fehlt jemand, welche Urlaubsanträge sind offen, wer ist krank.
+
+Außerdem eine öffentliche Seite „Bewerbung als Aushilfe“ mit Name, E-Mail, Telefon, gewünschtem Bereich und einer kurzen Nachricht.
