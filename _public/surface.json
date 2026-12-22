@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "bewerbung-als-aushilfe",
+      "component": "BewerbungAlsAushilfeView",
+      "title": "Bewerbung als Aushilfe",
+      "endpoints": [
+        {
+          "entity": "bewerbung_als_aushilfe",
+          "op": "create",
+          "fields": [
+            "vorname",
+            "nachname",
+            "email",
+            "telefon",
+            "gewuenschter_bereich",
+            "nachricht"
+          ],
+          "typed": [
+            "vorname",
+            "email",
+            "telefon",
+            "gewuenschter_bereich",
+            "nachricht"
+          ]
+        }
+      ]
+    }
+  ]
+}

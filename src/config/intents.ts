@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconBeach, IconThermometer, IconCalendarPlus, IconChecklist } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,10 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/urlaub-beantragen', label: { de: 'Urlaub beantragen', en: 'Request vacation' }, icon: IconBeach, description: 'Ein Mitarbeiter stellt seinen Urlaubsantrag selbst; er geht als \'beantragt\' zur Chefin.' },
+  { path: '/intents/krankmelden', label: { de: 'Krankmelden', en: 'Report sick' }, icon: IconThermometer, description: 'Ein Mitarbeiter meldet sich selbst krank, optional mit Bescheinigung als Datei.' },
+  { path: '/intents/schicht-einplanen', label: { de: 'Schicht einplanen', en: 'Plan a shift' }, icon: IconCalendarPlus, description: 'Der Schichtleiter plant eine Schicht für einen Mitarbeiter ein, ohne Doppelbelegung am selben Tag.' },
+  { path: '/intents/urlaub-entscheiden', label: { de: 'Urlaub genehmigen oder ablehnen', en: 'Approve or reject vacation' }, icon: IconChecklist, description: 'Die Chefin wählt einen offenen Antrag und genehmigt oder lehnt ihn mit einer Antwort ab.' },
   // </custom:intents>
 ];
 
@@ -52,7 +57,7 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
 
 /**
  * When the Phase-1 bundle was deployed (ISO, set by the service together with
