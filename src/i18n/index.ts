@@ -2112,14 +2112,14 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
         "lookups": {}
       },
       "beurteilungen": {
-        "name": "Reviews",
+        "name": "Evaluations",
         "app_id": "6b2a80d843577d6046862531",
         "fields": {
           "mitarbeiter": "Employees",
           "datum": "Date",
           "bewertung": "Rating",
           "staerken": "Strengths",
-          "entwicklungsfelder": "Development Areas",
+          "entwicklungsfelder": "Areas for Development",
           "vertrauliche_notiz": "Confidential Note"
         },
         "lookups": {

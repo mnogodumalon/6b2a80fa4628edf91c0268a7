@@ -181,9 +181,13 @@ export function Layout() {
             <la-dashboard-link-widget ref={dashboardLinkRef} app-id={APP_ID} />
             {/* dense = kleinere Unterpunkt-Schrift (setzt --la-nav-text-size
                 im Sektions-Shadow) — exakt wie die Datenverwaltung im Gateway. */}
+            {/* no heading without rows: somebody with no right on any list has no list to manage
+                (measured 22.12.2026, same kind as the empty „Abläufe“ group) */}
+            {!perms.locked && (
             <la-nav-section type="primary" label={t('data_management')} icon="IconMenu2" dense="">
               <la-app-group-nav-widget group-id={APPGROUP_ID} />
             </la-nav-section>
+            )}
             <la-klar-files-nav appgroup-id={APPGROUP_ID} />
           </la-nav-section>
 

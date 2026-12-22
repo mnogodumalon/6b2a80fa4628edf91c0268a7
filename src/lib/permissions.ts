@@ -141,6 +141,8 @@ export interface Permissions {
   /** may change all records of the list */
   canWrite: (entity: EntityKey | string) => boolean;
   canRun: (slug: string) => boolean;
+  /** the rights are known and give no list at all: nothing of the application is this person's */
+  locked: boolean;
   retry: () => void;
 }
 
@@ -168,6 +170,7 @@ export function usePermissions(): Permissions {
     canRead: entity => (rights?.lists[entity]?.state ?? 'none') !== 'none',
     canWrite: entity => rights?.lists[entity]?.edit === true,
     canRun: slug => mayRun(rights, slug),
+    locked: rights !== null && !rights.admin && Object.values(rights.lists).every(l => l.state === 'none'),
     retry: retryRights,
   };
 }
