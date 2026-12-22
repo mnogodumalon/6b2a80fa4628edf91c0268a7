@@ -43,10 +43,10 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
-  { path: '/intents/urlaub-beantragen', label: { de: 'Urlaub beantragen', en: 'Request vacation' }, icon: IconBeach, description: 'Ein Mitarbeiter stellt seinen Urlaubsantrag selbst; er geht als \'beantragt\' zur Chefin.' },
-  { path: '/intents/krankmelden', label: { de: 'Krankmelden', en: 'Report sick' }, icon: IconThermometer, description: 'Ein Mitarbeiter meldet sich selbst krank, optional mit Bescheinigung als Datei.' },
-  { path: '/intents/schicht-einplanen', label: { de: 'Schicht einplanen', en: 'Plan a shift' }, icon: IconCalendarPlus, description: 'Der Schichtleiter plant eine Schicht für einen Mitarbeiter ein, ohne Doppelbelegung am selben Tag.' },
-  { path: '/intents/urlaub-entscheiden', label: { de: 'Urlaub genehmigen oder ablehnen', en: 'Approve or reject vacation' }, icon: IconChecklist, description: 'Die Chefin wählt einen offenen Antrag und genehmigt oder lehnt ihn mit einer Antwort ab.' },
+  { path: '/intents/urlaub-beantragen', label: { de: 'Urlaub beantragen', en: 'Request vacation' }, icon: IconBeach, description: { de: 'Ein Mitarbeiter stellt seinen Urlaubsantrag selbst; er geht als \'beantragt\' zur Chefin.', en: 'An employee submits their own leave request; it goes to the manager as \'requested\'.' } },
+  { path: '/intents/krankmelden', label: { de: 'Krankmelden', en: 'Report sick' }, icon: IconThermometer, description: { de: 'Ein Mitarbeiter meldet sich selbst krank, optional mit Bescheinigung als Datei.', en: 'An employee reports themselves sick, optionally with a certificate as a file.' } },
+  { path: '/intents/schicht-einplanen', label: { de: 'Schicht einplanen', en: 'Plan a shift' }, icon: IconCalendarPlus, description: { de: 'Der Schichtleiter plant eine Schicht für einen Mitarbeiter ein, ohne Doppelbelegung am selben Tag.', en: 'The shift leader schedules a shift for an employee, without double booking on the same day.' } },
+  { path: '/intents/urlaub-entscheiden', label: { de: 'Urlaub genehmigen oder ablehnen', en: 'Approve or reject vacation' }, icon: IconChecklist, description: { de: 'Die Chefin wählt einen offenen Antrag und genehmigt oder lehnt ihn mit einer Antwort ab.', en: 'The manager selects an open request and approves it or rejects it with a reply.' } },
   // </custom:intents>
 ];
 
@@ -66,5 +66,5 @@ export const INTENTS_PENDING = false;
  * pulsing "werden erstellt …" in every deployed Phase-1 bundle forever — no
  * code path redeploys Phase 1 without the flag (live 03.09.2026).
  */
-export const INTENTS_PENDING_SINCE: string | null = '2026-12-22T13:55:54+00:00';
+export const INTENTS_PENDING_SINCE: string | null = null;
 export const PENDING_MAX_MINUTES = 30;

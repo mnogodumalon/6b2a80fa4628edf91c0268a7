@@ -358,7 +358,7 @@ export function SchichtenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="datum">{labelFor('datum')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="datum"
-          placeholder="Wann findet die Schicht statt?"
+          placeholder=""
           mode="date"
           value={fields.datum ?? null}
           onChange={v => setFields(f => ({ ...f, datum: v ?? undefined }))}
@@ -374,7 +374,7 @@ export function SchichtenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="beginn">{labelFor('beginn')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="beginn"
-          placeholder="z. B. 08:00"
+          placeholder=""
           value={fields.beginn ?? ''}
           onChange={e => setFields(f => ({ ...f, beginn: e.target.value }))}
           required
@@ -389,7 +389,7 @@ export function SchichtenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="ende">{labelFor('ende')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="ende"
-          placeholder="z. B. 16:00"
+          placeholder=""
           value={fields.ende ?? ''}
           onChange={e => setFields(f => ({ ...f, ende: e.target.value }))}
           required
@@ -453,7 +453,7 @@ export function SchichtenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="mitarbeiter">{labelFor('mitarbeiter')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="mitarbeiter"
-          placeholder="Welcher Mitarbeiter?"
+          placeholder=""
           items={mitarbeiterListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('mitarbeiter', r.fields as Record<string, unknown>) || r.record_id,
@@ -535,7 +535,7 @@ export function SchichtenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="bemerkung">{labelFor('bemerkung')}</Label>
         <Textarea
           id="bemerkung"
-          placeholder="Hinweise zur Schicht"
+          placeholder=""
           value={fields.bemerkung ?? ''}
           onChange={e => setFields(f => ({ ...f, bemerkung: e.target.value }))}
           rows={3}

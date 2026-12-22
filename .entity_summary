@@ -62,7 +62,7 @@ createRecordUrl from the service. Note the lowercase `l` in the service path.
   ✚ EnrichedSchichten adds ONLY mitarbeiterName — via enrichSchichten(schichten, { mitarbeiterMap }), all maps required
   → mitarbeiter links to app_id 6b2a80d1d04bb4010834c5da
 - Urlaubsanträge (urlaubsantraege): mitarbeiter!^[applookup/select], von!^[date/date], bis!^[date/date], grund^[string/textarea], status^[lookup/select: beantragt|genehmigt|abgelehnt], antwort_chefin[string/textarea] "Antwort der Chefin"
-  ≡ 3 records at build time
+  ≡ 4 records at build time
   ◈ von+bis → range candidate — YOU decide in .intents-staging/occupancy.json whether it is a stay, which applookup is the booked resource, which status keys do not occupy (AvailabilityRangePicker, form.range; blocked = occupancyFor()) · status → choice (3 options, ChoiceGroup) · mitarbeiter → record (mitarbeiter, EntitySelectStep)
   ⚙ getUrlaubsantraege() · getUrlaubsantraegeEntry(id) · createUrlaubsantraegeEntry(fields) · updateUrlaubsantraegeEntry(id, fields) · deleteUrlaubsantraegeEntry(id) · queryUrlaubsantraege({ filter, orderby, limit, offset, fields }) · countUrlaubsantraege(filter?)
   ✚ EnrichedUrlaubsantraege adds ONLY mitarbeiterName — via enrichUrlaubsantraege(urlaubsantraege, { mitarbeiterMap }), all maps required

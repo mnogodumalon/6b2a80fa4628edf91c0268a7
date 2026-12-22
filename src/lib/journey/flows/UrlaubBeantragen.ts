@@ -1,7 +1,7 @@
 /**
  * useUrlaubBeantragenFlow — the plumbing of the flow « Urlaub beantragen », generated from the plan.
  *
- * Writes `urlaubsantraege`: asks `mitarbeiter`, `von`, `bis`, `grund`; sets `status` itself.
+ * Writes `urlaubsantraege`: asks `bis`, `von`, `grund`, `mitarbeiter`; sets `status` itself.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
  * the plan), and the submit plan with its fixed and derived values. A page
@@ -16,13 +16,13 @@
  *   messages  the sentence for an empty required field, per field
  *
  *   const flow = useUrlaubBeantragenFlow({
- *     steps: { mitarbeiter: 1, von: 2, bis: 2, grund: 2 },
+ *     steps: { mitarbeiter: 1, bis: 2, von: 2, grund: 2 },
  *     items: { mitarbeiter: r => ({ id: r.id, title: fieldText(r, 'vorname') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
  *     <EntitySelectStep {...flow.picks.mitarbeiter.select} {...flow.pick('mitarbeiter')} />
- *     <Bound form={flow.forms.urlaubsantraege} name="von" />
  *     <Bound form={flow.forms.urlaubsantraege} name="bis" />
+ *     <Bound form={flow.forms.urlaubsantraege} name="von" />
  *     <Bound form={flow.forms.urlaubsantraege} name="grund" />
  *     <StepNav onNext={() => flow.validateStep(n)} />
  *     {!flow.submit.done && <SummaryStep forms={flow.formList} submit={flow.submit} />}
@@ -108,10 +108,10 @@ function hasValues(form: StepForm): boolean {
 export function useUrlaubBeantragenFlow(options: UrlaubBeantragenFlowOptions = {}) {
   const steps = { ...DEFAULT_STEPS, ...(options.steps ?? {}) } as Record<string, number>;
   const urlaubsantraege = useStepForm('urlaubsantraege', {
-    fields: ["mitarbeiter", "von", "bis", "grund"],
-    steps: only(steps, ["mitarbeiter", "von", "bis", "grund"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["mitarbeiter", "von", "bis", "grund"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["mitarbeiter", "von", "bis", "grund"]),
+    fields: ["bis", "von", "grund", "mitarbeiter"],
+    steps: only(steps, ["bis", "von", "grund", "mitarbeiter"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["bis", "von", "grund", "mitarbeiter"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["bis", "von", "grund", "mitarbeiter"]),
   });
   const forms: UrlaubBeantragenForms = { urlaubsantraege };
   // the editor of a list is not a record of its own: the review and the success
@@ -187,8 +187,8 @@ export function useUrlaubBeantragenFlow(options: UrlaubBeantragenFlowOptions = {
       if (kind === 'bool') return raw === 'true' || raw === '1' || raw === 'ja';
       return raw;
     };
-    { const v = linkedParams.get('von'); if (v !== null && isEmptyValue(urlaubsantraege.get('von'))) (urlaubsantraege.set as (k: string, v: unknown) => void)('von', coerce(urlaubsantraege, 'von', v)); }
     { const v = linkedParams.get('bis'); if (v !== null && isEmptyValue(urlaubsantraege.get('bis'))) (urlaubsantraege.set as (k: string, v: unknown) => void)('bis', coerce(urlaubsantraege, 'bis', v)); }
+    { const v = linkedParams.get('von'); if (v !== null && isEmptyValue(urlaubsantraege.get('von'))) (urlaubsantraege.set as (k: string, v: unknown) => void)('von', coerce(urlaubsantraege, 'von', v)); }
     { const v = linkedParams.get('grund'); if (v !== null && isEmptyValue(urlaubsantraege.get('grund'))) (urlaubsantraege.set as (k: string, v: unknown) => void)('grund', coerce(urlaubsantraege, 'grund', v)); }
     {
       const cur = forms.urlaubsantraege.get('mitarbeiter');

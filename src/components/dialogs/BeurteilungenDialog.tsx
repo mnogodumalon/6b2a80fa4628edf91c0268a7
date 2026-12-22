@@ -356,7 +356,7 @@ export function BeurteilungenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="mitarbeiter">{labelFor('mitarbeiter')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="mitarbeiter"
-          placeholder="Welcher Mitarbeiter?"
+          placeholder=""
           items={mitarbeiterListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('mitarbeiter', r.fields as Record<string, unknown>) || r.record_id,
@@ -376,7 +376,7 @@ export function BeurteilungenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="datum">{labelFor('datum')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="datum"
-          placeholder="Wann war das Gespräch?"
+          placeholder=""
           mode="date"
           value={fields.datum ?? null}
           onChange={v => setFields(f => ({ ...f, datum: v ?? undefined }))}
@@ -467,7 +467,7 @@ export function BeurteilungenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="staerken">{labelFor('staerken')}</Label>
         <Textarea
           id="staerken"
-          placeholder="Was läuft besonders gut?"
+          placeholder=""
           value={fields.staerken ?? ''}
           onChange={e => setFields(f => ({ ...f, staerken: e.target.value }))}
           rows={3}
@@ -479,7 +479,7 @@ export function BeurteilungenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="entwicklungsfelder">{labelFor('entwicklungsfelder')}</Label>
         <Textarea
           id="entwicklungsfelder"
-          placeholder="Wo gibt es Potenzial?"
+          placeholder=""
           value={fields.entwicklungsfelder ?? ''}
           onChange={e => setFields(f => ({ ...f, entwicklungsfelder: e.target.value }))}
           rows={3}
@@ -491,7 +491,7 @@ export function BeurteilungenDialog({ open, onClose, onSubmit, defaultValues, re
         <Label htmlFor="vertrauliche_notiz">{labelFor('vertrauliche_notiz')}</Label>
         <Textarea
           id="vertrauliche_notiz"
-          placeholder="Nur intern sichtbar"
+          placeholder=""
           value={fields.vertrauliche_notiz ?? ''}
           onChange={e => setFields(f => ({ ...f, vertrauliche_notiz: e.target.value }))}
           rows={3}

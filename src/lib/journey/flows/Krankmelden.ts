@@ -1,7 +1,7 @@
 /**
  * useKrankmeldenFlow — the plumbing of the flow « Krankmelden », generated from the plan.
  *
- * Writes `krankmeldungen`: asks `mitarbeiter`, `von`, `voraussichtlich_bis`, `bescheinigung`, `bemerkung`.
+ * Writes `krankmeldungen`: asks `von`, `bemerkung`, `mitarbeiter`, `bescheinigung`, `voraussichtlich_bis`.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
  * the plan), and the submit plan with its fixed and derived values. A page
@@ -16,15 +16,15 @@
  *   messages  the sentence for an empty required field, per field
  *
  *   const flow = useKrankmeldenFlow({
- *     steps: { mitarbeiter: 1, von: 2, voraussichtlich_bis: 2, bescheinigung: 2, bemerkung: 2 },
+ *     steps: { mitarbeiter: 1, von: 2, bemerkung: 2, bescheinigung: 2, voraussichtlich_bis: 2 },
  *     items: { mitarbeiter: r => ({ id: r.id, title: fieldText(r, 'vorname') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
  *     <EntitySelectStep {...flow.picks.mitarbeiter.select} {...flow.pick('mitarbeiter')} />
  *     <Bound form={flow.forms.krankmeldungen} name="von" />
- *     <Bound form={flow.forms.krankmeldungen} name="voraussichtlich_bis" />
- *     <Bound form={flow.forms.krankmeldungen} name="bescheinigung" />
  *     <Bound form={flow.forms.krankmeldungen} name="bemerkung" />
+ *     <Bound form={flow.forms.krankmeldungen} name="bescheinigung" />
+ *     <Bound form={flow.forms.krankmeldungen} name="voraussichtlich_bis" />
  *     <StepNav onNext={() => flow.validateStep(n)} />
  *     {!flow.submit.done && <SummaryStep forms={flow.formList} submit={flow.submit} />}
  *     {flow.submit.result && <SuccessStep result={flow.submit.result} forms={flow.formList} submit={flow.submit} />}
@@ -109,10 +109,10 @@ function hasValues(form: StepForm): boolean {
 export function useKrankmeldenFlow(options: KrankmeldenFlowOptions = {}) {
   const steps = { ...DEFAULT_STEPS, ...(options.steps ?? {}) } as Record<string, number>;
   const krankmeldungen = useStepForm('krankmeldungen', {
-    fields: ["mitarbeiter", "von", "voraussichtlich_bis", "bescheinigung", "bemerkung"],
-    steps: only(steps, ["mitarbeiter", "von", "voraussichtlich_bis", "bescheinigung", "bemerkung"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["mitarbeiter", "von", "voraussichtlich_bis", "bescheinigung", "bemerkung"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["mitarbeiter", "von", "voraussichtlich_bis", "bescheinigung", "bemerkung"]),
+    fields: ["von", "bemerkung", "mitarbeiter", "bescheinigung", "voraussichtlich_bis"],
+    steps: only(steps, ["von", "bemerkung", "mitarbeiter", "bescheinigung", "voraussichtlich_bis"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["von", "bemerkung", "mitarbeiter", "bescheinigung", "voraussichtlich_bis"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["von", "bemerkung", "mitarbeiter", "bescheinigung", "voraussichtlich_bis"]),
   });
   const forms: KrankmeldenForms = { krankmeldungen };
   // the editor of a list is not a record of its own: the review and the success
@@ -176,9 +176,9 @@ export function useKrankmeldenFlow(options: KrankmeldenFlowOptions = {}) {
       return raw;
     };
     { const v = linkedParams.get('von'); if (v !== null && isEmptyValue(krankmeldungen.get('von'))) (krankmeldungen.set as (k: string, v: unknown) => void)('von', coerce(krankmeldungen, 'von', v)); }
-    { const v = linkedParams.get('voraussichtlich_bis'); if (v !== null && isEmptyValue(krankmeldungen.get('voraussichtlich_bis'))) (krankmeldungen.set as (k: string, v: unknown) => void)('voraussichtlich_bis', coerce(krankmeldungen, 'voraussichtlich_bis', v)); }
-    { const v = linkedParams.get('bescheinigung'); if (v !== null && isEmptyValue(krankmeldungen.get('bescheinigung'))) (krankmeldungen.set as (k: string, v: unknown) => void)('bescheinigung', coerce(krankmeldungen, 'bescheinigung', v)); }
     { const v = linkedParams.get('bemerkung'); if (v !== null && isEmptyValue(krankmeldungen.get('bemerkung'))) (krankmeldungen.set as (k: string, v: unknown) => void)('bemerkung', coerce(krankmeldungen, 'bemerkung', v)); }
+    { const v = linkedParams.get('bescheinigung'); if (v !== null && isEmptyValue(krankmeldungen.get('bescheinigung'))) (krankmeldungen.set as (k: string, v: unknown) => void)('bescheinigung', coerce(krankmeldungen, 'bescheinigung', v)); }
+    { const v = linkedParams.get('voraussichtlich_bis'); if (v !== null && isEmptyValue(krankmeldungen.get('voraussichtlich_bis'))) (krankmeldungen.set as (k: string, v: unknown) => void)('voraussichtlich_bis', coerce(krankmeldungen, 'voraussichtlich_bis', v)); }
     {
       const cur = forms.krankmeldungen.get('mitarbeiter');
       const fromLink = linkedParams.get('mitarbeiter');

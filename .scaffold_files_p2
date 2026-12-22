@@ -34,6 +34,11 @@ const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ defaul
 const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 const FlowsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FlowsPage })));
 // <custom:imports>
+const IntentUrlaubBeantragenPage = lazy(() => import('@/pages/intents/UrlaubBeantragenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentKrankmeldenPage = lazy(() => import('@/pages/intents/KrankmeldenPage'));
+const IntentSchichtEinplanenPage = lazy(() => import('@/pages/intents/SchichtEinplanenPage'));
+const IntentUrlaubEntscheidenPage = lazy(() => import('@/pages/intents/UrlaubEntscheidenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -150,6 +155,10 @@ export default function App() {
                 <Route path="ablaeufe/:slug" element={<FlowsPage />} />
                 <Route path="ablaeufe/:slug/:tab" element={<FlowsPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/urlaub-beantragen" element={<Suspense fallback={<DashboardSkeleton />}><IntentUrlaubBeantragenPage /></Suspense>} />
+                <Route path="intents/krankmelden" element={<Suspense fallback={<DashboardSkeleton />}><IntentKrankmeldenPage /></Suspense>} />
+                <Route path="intents/schicht-einplanen" element={<Suspense fallback={<DashboardSkeleton />}><IntentSchichtEinplanenPage /></Suspense>} />
+                <Route path="intents/urlaub-entscheiden" element={<Suspense fallback={<DashboardSkeleton />}><IntentUrlaubEntscheidenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}

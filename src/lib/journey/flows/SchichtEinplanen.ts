@@ -1,7 +1,7 @@
 /**
  * useSchichtEinplanenFlow — the plumbing of the flow « Schicht einplanen », generated from the plan.
  *
- * Writes `schichten`: asks `mitarbeiter`, `datum`, `beginn`, `ende`, `bereich`, `bemerkung`; sets `status` itself.
+ * Writes `schichten`: asks `ende`, `datum`, `beginn`, `bereich`, `bemerkung`, `mitarbeiter`; sets `status` itself.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
  * the plan), and the submit plan with its fixed and derived values. A page
@@ -16,14 +16,14 @@
  *   messages  the sentence for an empty required field, per field
  *
  *   const flow = useSchichtEinplanenFlow({
- *     steps: { mitarbeiter: 1, datum: 2, beginn: 2, ende: 2, bereich: 2, bemerkung: 2 },
+ *     steps: { mitarbeiter: 1, ende: 2, datum: 2, beginn: 2, bereich: 2, bemerkung: 2 },
  *     items: { mitarbeiter: r => ({ id: r.id, title: fieldText(r, 'vorname') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
  *     <EntitySelectStep {...flow.picks.mitarbeiter.select} {...flow.pick('mitarbeiter')} />
+ *     <Bound form={flow.forms.schichten} name="ende" />
  *     <Bound form={flow.forms.schichten} name="datum" />
  *     <Bound form={flow.forms.schichten} name="beginn" />
- *     <Bound form={flow.forms.schichten} name="ende" />
  *     <Bound form={flow.forms.schichten} name="bereich" />
  *     <Bound form={flow.forms.schichten} name="bemerkung" />
  *     <StepNav onNext={() => flow.validateStep(n)} />
@@ -110,10 +110,10 @@ function hasValues(form: StepForm): boolean {
 export function useSchichtEinplanenFlow(options: SchichtEinplanenFlowOptions = {}) {
   const steps = { ...DEFAULT_STEPS, ...(options.steps ?? {}) } as Record<string, number>;
   const schichten = useStepForm('schichten', {
-    fields: ["mitarbeiter", "datum", "beginn", "ende", "bereich", "bemerkung"],
-    steps: only(steps, ["mitarbeiter", "datum", "beginn", "ende", "bereich", "bemerkung"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["mitarbeiter", "datum", "beginn", "ende", "bereich", "bemerkung"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["mitarbeiter", "datum", "beginn", "ende", "bereich", "bemerkung"]),
+    fields: ["ende", "datum", "beginn", "bereich", "bemerkung", "mitarbeiter"],
+    steps: only(steps, ["ende", "datum", "beginn", "bereich", "bemerkung", "mitarbeiter"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["ende", "datum", "beginn", "bereich", "bemerkung", "mitarbeiter"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["ende", "datum", "beginn", "bereich", "bemerkung", "mitarbeiter"]),
   });
   const forms: SchichtEinplanenForms = { schichten };
   // the editor of a list is not a record of its own: the review and the success
@@ -192,9 +192,9 @@ export function useSchichtEinplanenFlow(options: SchichtEinplanenFlowOptions = {
       if (kind === 'bool') return raw === 'true' || raw === '1' || raw === 'ja';
       return raw;
     };
+    { const v = linkedParams.get('ende'); if (v !== null && isEmptyValue(schichten.get('ende'))) (schichten.set as (k: string, v: unknown) => void)('ende', coerce(schichten, 'ende', v)); }
     { const v = linkedParams.get('datum'); if (v !== null && isEmptyValue(schichten.get('datum'))) (schichten.set as (k: string, v: unknown) => void)('datum', coerce(schichten, 'datum', v)); }
     { const v = linkedParams.get('beginn'); if (v !== null && isEmptyValue(schichten.get('beginn'))) (schichten.set as (k: string, v: unknown) => void)('beginn', coerce(schichten, 'beginn', v)); }
-    { const v = linkedParams.get('ende'); if (v !== null && isEmptyValue(schichten.get('ende'))) (schichten.set as (k: string, v: unknown) => void)('ende', coerce(schichten, 'ende', v)); }
     { const v = linkedParams.get('bereich'); if (v !== null && isEmptyValue(schichten.get('bereich'))) (schichten.set as (k: string, v: unknown) => void)('bereich', coerce(schichten, 'bereich', v)); }
     { const v = linkedParams.get('bemerkung'); if (v !== null && isEmptyValue(schichten.get('bemerkung'))) (schichten.set as (k: string, v: unknown) => void)('bemerkung', coerce(schichten, 'bemerkung', v)); }
     {

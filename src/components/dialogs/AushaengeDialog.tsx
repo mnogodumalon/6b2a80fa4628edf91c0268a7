@@ -299,7 +299,7 @@ export function AushaengeDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="titel">{labelFor('titel')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="titel"
-          placeholder="z. B. Neue Putzordnung"
+          placeholder=""
           value={fields.titel ?? ''}
           onChange={e => setFields(f => ({ ...f, titel: e.target.value }))}
           required
@@ -314,7 +314,7 @@ export function AushaengeDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="text">{labelFor('text')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Textarea
           id="text"
-          placeholder="Was soll das Team wissen?"
+          placeholder=""
           value={fields.text ?? ''}
           onChange={e => setFields(f => ({ ...f, text: e.target.value }))}
           rows={3}
@@ -329,7 +329,7 @@ export function AushaengeDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="gueltig_bis">{labelFor('gueltig_bis')}</Label>
         <DatePicker
           id="gueltig_bis"
-          placeholder="Bis wann gilt der Aushang?"
+          placeholder=""
           mode="date"
           value={fields.gueltig_bis ?? null}
           onChange={v => setFields(f => ({ ...f, gueltig_bis: v ?? undefined }))}

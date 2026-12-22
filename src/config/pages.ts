@@ -20,14 +20,6 @@ export const PAGES: Record<string, PageSpec> = {
         "entity": "bewerbung_als_aushilfe",
         "fields": [
           {
-            "key": "vorname",
-            "required": true
-          },
-          {
-            "key": "nachname",
-            "required": true
-          },
-          {
             "key": "email",
             "required": true
           },
@@ -36,12 +28,20 @@ export const PAGES: Record<string, PageSpec> = {
             "required": false
           },
           {
-            "key": "gewuenschter_bereich",
+            "key": "vorname",
+            "required": true
+          },
+          {
+            "key": "nachname",
             "required": true
           },
           {
             "key": "nachricht",
             "required": false
+          },
+          {
+            "key": "gewuenschter_bereich",
+            "required": true
           }
         ],
         "systemFields": [],

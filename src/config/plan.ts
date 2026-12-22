@@ -39,29 +39,29 @@ export const PLAN_SUMMARY = "Ich baue eine Teamverwaltung für dein Café mit et
  *  names ONE record, so it reads the singular (J-6, 03.11.2026: „Auswertungen:
  *  Sommerfest“ for one record); the app label is the list's plural. */
 export const NOUNS: Record<string, { one: string; many: string }> = {
-  "mitarbeiter": {
-    "one": "Mitarbeiter",
-    "many": "Mitarbeiter"
+  "aushaenge": {
+    "one": "Aushang",
+    "many": "Aushänge"
   },
   "schichten": {
     "one": "Schicht",
     "many": "Schichten"
   },
-  "urlaubsantraege": {
-    "one": "Urlaubsantrag",
-    "many": "Urlaubsanträge"
-  },
-  "krankmeldungen": {
-    "one": "Krankmeldung",
-    "many": "Krankmeldungen"
+  "mitarbeiter": {
+    "one": "Mitarbeiter",
+    "many": "Mitarbeiter"
   },
   "beurteilungen": {
     "one": "Beurteilung",
     "many": "Beurteilungen"
   },
-  "aushaenge": {
-    "one": "Aushang",
-    "many": "Aushänge"
+  "krankmeldungen": {
+    "one": "Krankmeldung",
+    "many": "Krankmeldungen"
+  },
+  "urlaubsantraege": {
+    "one": "Urlaubsantrag",
+    "many": "Urlaubsanträge"
   },
   "bewerbung_als_aushilfe": {
     "one": "Bewerbung",

@@ -61,6 +61,13 @@ async function platformRights(): Promise<Record<string, ListRights> | null> {
   const res = await restFetch(`${REST_URL}/appgroups/${APPGROUP_ID}?with=apps/permissions`, {
     credentials: 'include', headers: { Accept: 'application/json' },
   });
+  // The platform REFUSES the question (403) or does not know the application for this person (404):
+  // that is an answer — no right on any list, the card „nicht freigegeben“ (C19, Denys 22.12.2026;
+  // measured: a person without any right read „Die Plattform antwortet nicht“). Unknown stays what
+  // really is unknown: a network error, 5xx, 429, a 200 without its lists. 401 is the login path.
+  if (res.status === 403 || res.status === 404) {
+    return Object.fromEntries((Object.keys(ENTITIES) as EntityKey[]).map(e => [e, listRights(null)]));
+  }
   if (!res.ok) return null;
   const body = (await res.json()) as { apps?: Record<string, { permissions?: AppPermissions } | null> } | null;
   // an answer without its apps says nothing: unknown, never "no rights"

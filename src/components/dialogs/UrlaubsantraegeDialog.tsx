@@ -356,7 +356,7 @@ export function UrlaubsantraegeDialog({ open, onClose, onSubmit, defaultValues, 
         <Label htmlFor="mitarbeiter">{labelFor('mitarbeiter')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="mitarbeiter"
-          placeholder="Wer beantragt Urlaub?"
+          placeholder=""
           items={mitarbeiterListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('mitarbeiter', r.fields as Record<string, unknown>) || r.record_id,
@@ -376,7 +376,7 @@ export function UrlaubsantraegeDialog({ open, onClose, onSubmit, defaultValues, 
         <Label htmlFor="von">{labelFor('von')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="von"
-          placeholder="Wann beginnt der Urlaub?"
+          placeholder=""
           mode="date"
           value={fields.von ?? null}
           onChange={v => setFields(f => ({ ...f, von: v ?? undefined }))}
@@ -392,7 +392,7 @@ export function UrlaubsantraegeDialog({ open, onClose, onSubmit, defaultValues, 
         <Label htmlFor="bis">{labelFor('bis')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="bis"
-          placeholder="Wann endet der Urlaub?"
+          placeholder=""
           mode="date"
           value={fields.bis ?? null}
           onChange={v => setFields(f => ({ ...f, bis: v ?? undefined }))}
@@ -408,7 +408,7 @@ export function UrlaubsantraegeDialog({ open, onClose, onSubmit, defaultValues, 
         <Label htmlFor="grund">{labelFor('grund')}</Label>
         <Textarea
           id="grund"
-          placeholder="z. B. Familienfeier, Reise"
+          placeholder=""
           value={fields.grund ?? ''}
           onChange={e => setFields(f => ({ ...f, grund: e.target.value }))}
           rows={3}
@@ -466,7 +466,7 @@ export function UrlaubsantraegeDialog({ open, onClose, onSubmit, defaultValues, 
         <Label htmlFor="antwort_chefin">{labelFor('antwort_chefin')}</Label>
         <Textarea
           id="antwort_chefin"
-          placeholder="Rückmeldung zum Antrag"
+          placeholder=""
           value={fields.antwort_chefin ?? ''}
           onChange={e => setFields(f => ({ ...f, antwort_chefin: e.target.value }))}
           rows={3}

@@ -316,7 +316,7 @@ export function BewerbungAlsAushilfeDialog({ open, onClose, onSubmit, defaultVal
         <Label htmlFor="vorname">{labelFor('vorname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="vorname"
-          placeholder="z. B. Lena"
+          placeholder=""
           value={fields.vorname ?? ''}
           onChange={e => setFields(f => ({ ...f, vorname: e.target.value }))}
           required
@@ -331,7 +331,7 @@ export function BewerbungAlsAushilfeDialog({ open, onClose, onSubmit, defaultVal
         <Label htmlFor="nachname">{labelFor('nachname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="nachname"
-          placeholder="z. B. Becker"
+          placeholder=""
           value={fields.nachname ?? ''}
           onChange={e => setFields(f => ({ ...f, nachname: e.target.value }))}
           required
@@ -348,7 +348,7 @@ export function BewerbungAlsAushilfeDialog({ open, onClose, onSubmit, defaultVal
           id="email"
           type="email"
           inputMode="email"
-          placeholder="z. B. lena@beispiel.de"
+          placeholder=""
           value={fields.email ?? ''}
           onChange={e => setFields(f => ({ ...f, email: e.target.value }))}
           required
@@ -425,7 +425,7 @@ export function BewerbungAlsAushilfeDialog({ open, onClose, onSubmit, defaultVal
         <Label htmlFor="nachricht">{labelFor('nachricht')}</Label>
         <Textarea
           id="nachricht"
-          placeholder="Was möchtest du uns mitteilen?"
+          placeholder=""
           value={fields.nachricht ?? ''}
           onChange={e => setFields(f => ({ ...f, nachricht: e.target.value }))}
           rows={3}

@@ -10,19 +10,19 @@
           "entity": "bewerbung_als_aushilfe",
           "op": "create",
           "fields": [
+            "email",
+            "telefon",
             "vorname",
             "nachname",
-            "email",
-            "telefon",
-            "gewuenschter_bereich",
-            "nachricht"
+            "nachricht",
+            "gewuenschter_bereich"
           ],
           "typed": [
-            "vorname",
             "email",
             "telefon",
-            "gewuenschter_bereich",
-            "nachricht"
+            "vorname",
+            "nachricht",
+            "gewuenschter_bereich"
           ]
         }
       ]
