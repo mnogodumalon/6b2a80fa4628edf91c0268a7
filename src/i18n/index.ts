@@ -2050,7 +2050,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           "beschaeftigungsart": {
             "vollzeit": "Full-time",
             "teilzeit": "Part-time",
-            "aushilfe": "Temp"
+            "aushilfe": "Temp Staff"
           }
         }
       },
@@ -2106,7 +2106,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           "mitarbeiter": "Employees",
           "von": "From",
           "voraussichtlich_bis": "Expected Until",
-          "bescheinigung": "Certificate",
+          "bescheinigung": "Medical Certificate",
           "bemerkung": "Note"
         },
         "lookups": {}
@@ -2119,7 +2119,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           "datum": "Date",
           "bewertung": "Rating",
           "staerken": "Strengths",
-          "entwicklungsfelder": "Areas for Development",
+          "entwicklungsfelder": "Development Areas",
           "vertrauliche_notiz": "Confidential Note"
         },
         "lookups": {
@@ -2144,7 +2144,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
         "lookups": {}
       },
       "bewerbung_als_aushilfe": {
-        "name": "Application as Temp",
+        "name": "Application as Temp Staff",
         "app_id": "6b2a80d9cf0cc37f471218df",
         "fields": {
           "vorname": "First Name",

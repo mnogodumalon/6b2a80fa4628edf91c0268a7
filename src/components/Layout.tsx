@@ -177,19 +177,19 @@ export function Layout() {
               pages) and the Workbench row „Dateien“ (actions-agent embed). The
               Klar rows decide label, link, badge and `hidden` themselves; Layout
               only sets `active` (effect above). */}
+          {/* the whole section goes with it: for that person the platform's dashboard link and the
+              files row draw nothing either, and the word „Inhalte“ stood alone (measured 22.12.2026) */}
+          {!perms.locked && (
           <la-nav-section type="secondary" label={t('content_section')}>
             <la-dashboard-link-widget ref={dashboardLinkRef} app-id={APP_ID} />
             {/* dense = kleinere Unterpunkt-Schrift (setzt --la-nav-text-size
                 im Sektions-Shadow) — exakt wie die Datenverwaltung im Gateway. */}
-            {/* no heading without rows: somebody with no right on any list has no list to manage
-                (measured 22.12.2026, same kind as the empty „Abläufe“ group) */}
-            {!perms.locked && (
             <la-nav-section type="primary" label={t('data_management')} icon="IconMenu2" dense="">
               <la-app-group-nav-widget group-id={APPGROUP_ID} />
             </la-nav-section>
-            )}
             <la-klar-files-nav appgroup-id={APPGROUP_ID} />
           </la-nav-section>
+          )}
 
           {/* Produktivität: the flows, then the Workbench rows „Werkzeuge“
               (actions-agent embed) and „Öffentliche Seiten“ (claude-service
